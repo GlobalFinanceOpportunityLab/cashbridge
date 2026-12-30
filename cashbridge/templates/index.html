@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c382e">
+<meta name="description" content="Trace the change in free cash flow for five US companies using annual SEC filings. Explore the contributions of sales, operating cash margin and capital intensity.">
+<title>Cash Bridge · GFO Lab</title>
+<style>{{styles.css}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="30" height="29" viewBox="0 0 30 29" aria-hidden="true">
+      <g fill="#006249"><path d="M1 16h7v12H1zM11 9h7v19h-7zM21 2h7v26h-7z"/></g>
+      <path fill="#bb4c25" d="M1 3h7v7H1z"/>
+    </svg>GFO Lab<span>Python projects</span></div>
+    <nav><a href="#method" id="how">Method</a><button id="download" type="button"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Export CSV</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>This interactive exhibit requires JavaScript. You can also run the Python project offline.</noscript>
+  <div class="intro">
+    <div>
+      <h1>Cash <em>Bridge</em></h1>
+      <p>What changed free cash flow between two fiscal years?</p>
+    </div>
+    <div class="controls">
+      <label>Company<select id="company"></select></label>
+      <label>From<select id="start"></select></label>
+      <label>To<select id="end"></select></label>
+    </div>
+  </div>
+  <div class="story">
+    <section class="chart panel" aria-labelledby="chart-title">
+      <div class="row">
+        <div><h2 id="chart-title">Free cash flow</h2><div class="muted">USD billions</div></div>
+        <div class="switch" role="group" aria-label="Breakdown">
+          <button id="drivers" aria-pressed="true">Drivers</button>
+          <button id="flows" aria-pressed="false">Cash flows</button>
+        </div>
+      </div>
+      <div id="plot"></div>
+      <p id="explain"></p>
+    </section>
+    <section class="summary" aria-label="Selected result" aria-live="polite">
+      <div id="label" class="kicker"></div>
+      <div id="total"></div>
+      <div id="delta"></div>
+      <p id="narrative"></p>
+      <div id="metrics"></div>
+    </section>
+  </div>
+  <section class="panel history" aria-label="Annual statements">
+    <div class="row">
+      <div><h2 id="history-title">Annual figures</h2><div class="muted">USD millions, except margins</div></div>
+      <div class="caption">Shaded rows mark your selection</div>
+    </div>
+    <div tabindex="0" class="scroll" role="region" aria-label="Scrollable fiscal year table">
+      <table aria-labelledby="history-title">
+        <thead><tr><th>Year ended</th><th>Revenue</th><th>Net income</th><th>Operating cash</th><th>Capex</th><th>Free cash flow</th><th>FCF margin</th><th>Filing</th></tr></thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+    <p class="note" id="basis"></p>
+  </section>
+  <details id="audit" class="panel">
+    <summary>Check the source figures</summary>
+    <p>Compare the four contributions to the change in cash with the reported change. Cash includes cash equivalents and any restricted cash covered by the reported total. An exact match checks this identity only. The purchase amount is already part of investing cash flow.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Reconciliation in millions">
+      <table><thead id="trace-head"></thead><tbody id="trace"></tbody></table>
+    </div>
+    <div id="sources"></div>
+    <details><summary>US GAAP tags for the selected years</summary><div id="tags"></div></details>
+  </details>
+  <details id="method" class="panel">
+    <summary>How the calculation works</summary>
+    <div class="columns">
+      <div>
+        <h3>Start with the cash flow statement</h3>
+        <p>Free cash flow (FCF) here equals net cash from operations less cash purchases of property and equipment. Purchases are shown as a positive amount. The cash flows view adds the change in operating cash and subtracts the change in purchases.</p>
+        <p>FCF is a non-GAAP measure. The calculation does not deduct debt repayment, acquisitions or finance lease principal. Companies may use other definitions. A negative value alone says little about the return on new investment.</p>
+      </div>
+      <div>
+        <h3>Separate growth from changes in rates</h3>
+        <p>Operating cash margin is operating cash divided by revenue. Capex intensity is cash purchases divided by revenue. Their difference is the FCF margin.</p>
+        <p>The sales effect equals the revenue change times the average FCF margin. Multiply each change in the two rates by average revenue, reversing the sign for capex. These terms sum exactly to the FCF change before rounding. They describe how the numbers fit together and cannot establish a cause.</p>
+      </div>
+    </div>
+    <p class="note">Source · <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC Company Facts</a>. Original 10-Ks filed through <span id="cutoff"></span>. Later comparative figures and amendments are excluded. Fiscal calendars and annual period lengths can differ. <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures">SEC guidance, Q&amp;A 102.07</a>.</p>
+  </details>
+</main>
+<footer class="wrap"><span>Global Finance Opportunity Lab</span><span>Educational analysis · No investment recommendation</span></footer>
+<script id="snapshot" type="application/json">{{payload}}</script>
+<script>{{explorer.js}}</script>
+</body>
+</html>
