@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.woff binary
+docs/index.html linguist-generated
+docs/*.csv linguist-generated
+data/*.json linguist-generated
